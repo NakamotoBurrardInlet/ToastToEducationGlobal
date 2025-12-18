@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toast To Education - Higher Vector of Knowing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GPS Mapping Library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:ital,wght@1,300;1,500&display=swap');
+
+        :root {
+            --lime-voltage: #32ff00;
+            --fire-orange: #ff4500;
+            --bark-brown: #3d2b1f;
+            --pale-brown: #967969;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 4DK2HD Resolution Visual Flux Background */
+        #canvas-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            filter: blur(60px) contrast(1.2);
+            opacity: 0.6;
+        }
+
+        /* Italics Enforcement */
+        * {
+            font-style: italic !important;
+        }
+
+        /* Highlighting Exceptions */
+        .highlight {
+            font-style: normal !important;
+            background: linear-gradient(90deg, var(--lime-voltage), var(--fire-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .section-card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(50, 255, 0, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 360 Degree Rotational Widget */
+        .circular-widget {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px dashed var(--lime-voltage);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: rotate 10s linear infinite;
+            transition: transform 0.3s;
+        }
+
+        .circular-widget:hover {
+            animation-play-state: paused;
+            transform: scale(1.1);
+            background: rgba(255, 69, 0, 0.2);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Pop-up Overlay */
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #map { height: 300px; width: 100%; border-radius: 12px; }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .school-link {
+            transition: color 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-background"></canvas>
+
+    <!-- Navigation Header -->
+    <nav class="p-8 flex justify-between items-center fixed w-full z-50">
+        <h1 class="text-4xl font-bold highlight">Toast To Education</h1>
+        <div class="space-x-6 text-sm">
+            <a href="#knowledge" class="hover:text-lime-400">Knowledge</a>
+            <a href="#links" class="hover:text-orange-400">Schools</a>
+            <a href="#learn" class="hover:text-white">Global</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="min-h-screen flex flex-col items-center justify-center p-6 pt-32 text-center">
+        <div class="max-w-4xl">
+            <p class="text-lg mb-4 text-white opacity-80">Higher Vector of Knowing the Unknown</p>
+            <h2 class="text-6xl mb-8 glow-text">Digitalized Intelligence & Purity</h2>
+            
+            <div class="quote-trigger p-10 cursor-pointer section-card rounded-3xl" onclick="openPopup('quote')">
+                <span class="highlight text-2xl">"We just are student, Teacher leave us alone."</span>
+                <p class="mt-4 text-sm opacity-60">(Click to reveal the summary of being)</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Knowledge Section -->
+    <section id="knowledge" class="py-20 px-10">
+        <h2 class="text-4xl mb-12 highlight">Knowledge Knows Education</h2>
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="section-card p-8 rounded-2xl">
+                <p class="mb-6 leading-relaxed">
+                    Education has organized world history into a global tapestry of intelligence. From the ancient Lyceums of Greece to the digital algorithms of the modern era, the directive formula of gaining intelligence relies on the self-knowing build-up of possible knowledge.
+                </p>
+                <div class="flex justify-around">
+                    <div class="circular-widget" onclick="openPopup('music')">
+                        <span class="text-[10px] text-center">Music<br>Education</span>
+                    </div>
+                    <div class="circular-widget" onclick="openPopup('intelligence')">
+                        <span class="text-[10px] text-center">Algorithm<br>IQ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bark-detailing p-8 rounded-2xl border-l-4 border-amber-900" style="background: var(--bark-brown)">
+                <h3 class="text-2xl mb-4">The Purity of Scoring</h3>
+                <p class="text-pale-brown">Higher dimensional learning through patterns. Our eyes intake the flux, our brains capacitorize the wisdom.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links Section (Maps & Schools) -->
+    <section id="links" class="py-20 px-10 bg-black bg-opacity-40">
+        <h2 class="text-4xl mb-12 highlight">Links to Education & GPS Mapping</h2>
+        <div class="grid lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-1 space-y-4 max-h-[600px] overflow-y-auto pr-4" id="school-list">
+                <!-- Javascript will inject 20 schools here -->
+            </div>
+            <div class="lg:col-span-2 section-card p-4 rounded-3xl">
+                <div id="map"></div>
+                <div id="school-summary" class="mt-6 p-4">
+                    <h4 class="text-xl highlight" id="active-school-name">Select a School</h4>
+                    <p class="text-sm mt-2" id="active-school-desc">Click a school from the left to view its high-resolution GPS plotting and summary.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Section -->
+    <section id="learn" class="py-20 px-10 text-center">
+        <h2 class="text-5xl mb-8 highlight">Everyone Can Learn</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="section-card p-8 rounded-2xl">
+                <h3 class="text-xl mb-4">English</h3>
+                <p>Knowledge is the key to unlocking global gates. Join the fellowship of universal intelligence.</p>
+            </div>
+            <div class="section-card p-8 rounded-2xl">
+                <h3 class="text-xl mb-4">Français</h3>
+                <p>Le savoir est la clé. Tout le monde est invité à apprendre et à s'épanouir ensemble.</p>
+            </div>
+            <div class="section-card p-8 rounded-2xl">
+                <h3 class="text-xl mb-4">中文</h3>
+                <p>知识是关键。欢迎大家一起学习，共同进步，打破语言障碍。</p>
+            </div>
+        </div>
+        <button class="mt-12 px-12 py-4 rounded-full border border-lime-500 hover:bg-lime-500 hover:text-black transition-all" onclick="openPopup('global')">
+            Get Involved Globally
+        </button>
+    </section>
+
+    <!-- Pop-up Overlay Container -->
+    <div id="overlay" onclick="closePopup()">
+        <div class="section-card p-12 rounded-3xl max-w-2xl w-full relative" onclick="event.stopPropagation()">
+            <button class="absolute top-4 right-6 text-2xl" onclick="closePopup()">&times;</button>
+            <div id="popup-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Color-Changing Spark Logic (Canvas Background)
+        const canvas = document.getElementById('canvas-background');
+        const ctx = canvas.getContext('2d');
+        let w, h, particles = [];
+
+        function initCanvas() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            particles = [];
+            for(let i = 0; i < 15; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 300 + 100,
+                    dx: (Math.random() - 0.5) * 2,
+                    dy: (Math.random() - 0.5) * 2,
+                    hue: Math.random() * 360
+                });
+            }
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.1)';
+            ctx.fillRect(0, 0, w, h);
+            
+            particles.forEach(p => {
+                // Algorithmically rotated hues focusing on Lime Green (80-120) and Orange (20-40)
+                p.hue = (p.hue + 0.5) % 360;
+                let color = `hsla(${p.hue}, 80%, 50%, 0.3)`;
+                
+                // Pure Lime & Fire Orange reinforcement
+                if(p.hue > 70 && p.hue < 130) color = `rgba(50, 255, 0, 0.4)`;
+                if(p.hue > 10 && p.hue < 45) color = `rgba(255, 69, 0, 0.4)`;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+
+                p.x += p.dx;
+                p.y += p.dy;
+
+                if(p.x < 0 || p.x > w) p.dx *= -1;
+                if(p.y < 0 || p.y > h) p.dy *= -1;
+            });
+            requestAnimationFrame(draw);
+        }
+
+        // 2. Map & Schools Data
+        const schools = [
+            { name: "Harvard University", lat: 42.377, lon: -71.116, desc: "Legacy of global leadership and historical depth." },
+            { name: "Oxford University", lat: 51.754, lon: -1.254, desc: "A centuries-old portal of structural intelligence." },
+            { name: "MIT", lat: 42.360, lon: -71.094, desc: "The algorithm of the future, built on technical purity." },
+            { name: "Stanford", lat: 37.427, lon: -122.169, desc: "Innovating the unknown vector of silicon wisdom." },
+            { name: "Tsinghua University", lat: 40.000, lon: 116.326, desc: "High-rank Eastern intellectual development." },
+            { name: "Sorbonne University", lat: 48.848, lon: 2.343, desc: "The philosophical heartbeat of European education." },
+            { name: "National University of Singapore", lat: 1.296, lon: 103.776, desc: "Global crossroad of high-resolution IQ growth." },
+            { name: "ETH Zurich", lat: 47.376, lon: 8.547, desc: "Precision and integrity in mathematical fixture." },
+            { name: "University of Tokyo", lat: 35.712, lon: 139.761, desc: "Silent, disciplined quest for the highest knowing." },
+            { name: "Cambridge University", lat: 52.204, lon: 0.114, desc: "Where the theory of gravity met the modern algorithm." },
+            { name: "Yale University", lat: 41.316, lon: -72.922, desc: "Nurturing the figurative language of humanity." },
+            { name: "Princeton", lat: 40.343, lon: -74.667, desc: "Pure questing in the halls of theoretical physics." },
+            { name: "McGill University", lat: 45.504, lon: -73.577, desc: "The northern reception of integrity and research." },
+            { name: "University of Sydney", lat: -33.888, lon: 151.187, desc: "Australian gateway to global education services." },
+            { name: "Heidelberg University", lat: 49.409, lon: 8.694, desc: "Classical education meeting digitalized intelligence." },
+            { name: "Peking University", lat: 39.989, lon: 116.305, desc: "Traditional wisdom in a modern 4DK2HD lens." },
+            { name: "University of Toronto", lat: 43.662, lon: -79.395, desc: "Diverse, multi-language sanctuary of learning." },
+            { name: "UCL", lat: 51.524, lon: -0.134, desc: "The London center for radical, open knowledge." },
+            { name: "Cornell", lat: 42.443, lon: -76.485, desc: "Agricultural roots meeting space-age algorithms." },
+            { name: "Columbia", lat: 40.807, lon: -73.962, desc: "Urban intelligence navigating the high vector." }
+        ];
+
+        let map;
+        function initMap() {
+            map = L.map('map').setView([20, 0], 2);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
+        }
+
+        function populateSchools() {
+            const list = document.getElementById('school-list');
+            schools.forEach((s, i) => {
+                const div = document.createElement('div');
+                div.className = "section-card p-4 rounded-xl cursor-pointer hover:border-lime-400";
+                div.innerHTML = `<h5 class="school-link" style="color: hsla(${i*18}, 80%, 70%, 1)">${s.name}</h5>`;
+                div.onclick = () => {
+                    document.getElementById('active-school-name').innerText = s.name;
+                    document.getElementById('active-school-desc').innerText = s.desc;
+                    map.flyTo([s.lat, s.lon], 12);
+                    L.marker([s.lat, s.lon]).addTo(map).bindPopup(s.name).openPopup();
+                };
+                list.appendChild(div);
+            });
+        }
+
+        // 3. Pop-up Engine
+        const contents = {
+            quote: `
+                <h2 class="text-3xl highlight mb-4">We Just Are...</h2>
+                <p class="leading-relaxed">This quote represents the raw, unfiltered desire of the student to simply "be." In the "Toast to Education," we acknowledge that before the teacher, before the curriculum, there is a human consciousness—a student of life. The laugh in this quotation highlights the irony: we learn best when we are left to discover the unknown vector of our own potential.</p>
+            `,
+            music: `
+                <h2 class="text-3xl highlight mb-4">Education in Music</h2>
+                <p class="mb-4">Musical education is the mathematical fixture of the soul. It initializes the monitoring of harmony and rhythm, guiding the intelligence into a state of high-volume entertainment that educates.</p>
+                <a href="https://www.berklee.edu/online" class="text-blue-400 underline" target="_blank">Access Musical Class of Entertainment</a>
+            `,
+            intelligence: `
+                <h2 class="text-3xl highlight mb-4">Algorithm of Self-Knowing</h2>
+                <p>By building structure in the self, we capacitorize memory. This section leverages the visual flux to awaken the eyes' desire for deeper input. You are getting smarter simply by observing the pattern of light and shadow displayed here.</p>
+            `,
+            global: `
+                <h2 class="text-3xl highlight mb-4">Global Involvement</h2>
+                <p>Education is the reward for the gathering together of minds. Embrace learning across language barriers. We are all connected in this 4DK2HD reality. Find libraries, colleges, and university talks near you through our intelligence portal.</p>
+            `
+        };
+
+        function openPopup(key) {
+            document.getElementById('popup-content').innerHTML = contents[key];
+            document.getElementById('overlay').style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        window.onload = () => {
+            initCanvas();
+            draw();
+            initMap();
+            populateSchools();
+        };
+
+        window.onresize = initCanvas;
+    </script>
+</body>
+</html>
